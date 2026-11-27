@@ -5,7 +5,9 @@ config = {
   "outdir": "/home/claude/out",
   "model": "/home/claude/models/u2net_human_seg.onnx",
   "logo_file": "../references/logo-thao-ngoc.png",   # optional, default = that file (transparent PNG; only its round mark is used)
-  "brand": "THẢO NGỌC",                               # shop name drawn next to the mark, top of the navy card ("" = mark only)
+  "style": "card",                                    # "card" (default: white card on the right) | "plain" (no card: logo capsule centred on top + bare text, see compose_plain)
+  "tag_lines": ["FORM CHUẨN DÁNG", "*TÔN EO THON", "CHẤT LIỆU", "THUN THOÁNG MÁT"],   # plain only: "*" = accent line; "tag_rows": [470, 810] optional
+  "brand": "THẢO NGỌC",                            # shop name drawn next to the mark, top of the navy card ("" = mark only)
   "headline": ["FORM", "DỄ MẶC"],                  # 1-2 short lines (1-2 words each), big white condensed caps on navy
   "highlight": "DỄ MẶC",                             # optional: words of the headline drawn in yellow (the selling point)
   "material": "SIZE 40 - 85 KG",                    # one small line in a pale panel at the bottom of the card ("" to hide; a list is joined)
@@ -66,6 +68,8 @@ SMALL_PX, SMALL_MIN = 64, 56  # size line / "MÀU CÓ SẴN" px (FONTS_SMALL): c
                               # also capped at 60% of the headline so it never outshines the highlight; wraps to 2 lines before shrinking
 PANEL_GAP = 26              # headline -> size panel; room for the dot under Ặ / Ạ / Ọ
 BRAND_H = 64                # brand row (round mark + shop name) height on the 1200 canvas
+PLAIN_PILL_H = 104          # style "plain": logo capsule height (top centre, y 10-114: clear of Shopee zones 01 and 03)
+PLAIN_NORMAL_MAX, PLAIN_ACCENT_MAX = 64, 130   # style "plain": max px of the white lines / the accent line (all shrink to fit the free column)
 
 CFG = json.load(open(sys.argv[1])) if len(sys.argv) > 1 and __name__ == '__main__' else {}
 _sess = None
@@ -339,10 +343,75 @@ def card_x0(m, y0, y1):
     return x0
 
 
+def compose_plain(photo, pm, ch):
+    """style "plain": no card. Logo pill centred at the top, tag text straight on the photo (white + accent, soft shadow)
+    in the free column right of the person. config: "tag_lines": ["FORM CHUẨN DÁNG", "*TÔN EO THON", "CHẤT LIỆU", "THUN THOÁNG MÁT"]
+    ("*" = accent colour, one big line), "tag_rows": [y0, y1] rows the block is centred in (default 470-810 on 1:1)."""
+    k = 2; W = 1200 * k; HH = ch * k
+    cv = photo.resize((W, HH), Image.LANCZOS).convert('RGB').filter(ImageFilter.UnsharpMask(radius=2, percent=40, threshold=2)).convert('RGBA')
+    M = person_canvas(pm, ch)
+    lines = [(t.lstrip('*'), t.startswith('*')) for t in CFG.get('tag_lines', [])]
+    y0, y1 = CFG.get('tag_rows') or [ch * 470 // 1200, ch * 810 // 1200]
+    for _ in range(4):   # the block's own rows decide how much column is free; re-measure until the layout is stable
+        cols = np.where((M[y0:y1] > 0.15).any(0))[0]
+        x0 = (int(cols.max()) if len(cols) else 700) + 28
+        wmax = RIGHT - x0; mx = (x0 + RIGHT) / 2
+        if wmax < CARD_MIN_W:
+            raise SystemExit(f'Người mẫu quá rộng, cột chữ còn {wmax}px < {CARD_MIN_W}px. Thu nhỏ vùng crop hoặc dời crop sang phải.')
+        fit = lambda spec, t, cap: fit_font(spec, t, wmax, cap).size
+        norm = [t for t, a in lines if not a]
+        ns = min((fit(FC, t, PLAIN_NORMAL_MAX) for t in norm), default=PLAIN_NORMAL_MAX)
+        sizes = [fit(FC, t, PLAIN_ACCENT_MAX) if a else ns for t, a in lines]
+        if any(a for _, a in lines) and min(s for s, (_, a) in zip(sizes, lines) if a) < HEAD_MIN - 12:
+            raise SystemExit('Dòng nhấn quá nhỏ để đọc trên điện thoại. Rút ngắn chữ hoặc mở rộng cột phải.')
+        pitch = [round(s * (1.35 if a else 1.25)) for s, (_, a) in zip(sizes, lines)]
+        for i in range(len(lines) - 1):   # accent caps carry tall marks (Ễ, Ặ): open the gap above an accent line so it never touches the line before
+            if lines[i + 1][1]:
+                pitch[i] += round(sizes[i + 1] * 0.3)
+        y = max((y0 + y1) / 2 - sum(pitch) / 2, ZONE_TOP_RIGHT_H + 10)   # centred on the rows, never inside zone 03
+        ny0, ny1 = int(y), int(y + sum(pitch))
+        if (ny0, ny1) == (y0, y1):
+            break
+        y0, y1 = ny0, ny1
+    top_y = y; sh = Image.new('RGBA', cv.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh); put = []
+    for (t, a), s, p in zip(lines, sizes, pitch):
+        f = open_font(FC, s * k); cy = y + s / 2
+        sd.text((mx * k, (cy + 4) * k), t, font=f, fill=(0, 0, 0, 190), anchor='mm'); put.append((t, a, f, cy)); y += p
+    cv.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6 * k)))
+    d = ImageDraw.Draw(cv)
+    for t, a, f, cy in put:
+        d.text((mx * k, cy * k), t, font=f, fill=(THEME['accent'] if a else (255, 255, 255)) + (255,), anchor='mm')
+    block = (x0, int(top_y), RIGHT, int(y))
+    # logo pill, centred at the top: round mark + shop name on a white capsule
+    mark = logo_mark(); mh = 70
+    mark = mark.resize((round(mark.width * mh / mark.height) * k, mh * k), Image.LANCZOS)
+    brand = CFG.get('brand', 'THẢO NGỌC'); fb = open_font(FB, 46 * k)
+    pw = int(mark.width + (16 * k + fb.getlength(brand) if brand else 0) + 80 * k); ph = PLAIN_PILL_H * k
+    px = (W - pw) // 2; py = 10 * k
+    pill = Image.new('RGBA', cv.size, (0, 0, 0, 0))
+    ImageDraw.Draw(pill).rounded_rectangle((px, py, px + pw, py + ph), radius=ph // 2, fill=(255, 255, 255, 255))
+    cv.alpha_composite(Image.eval(pill.filter(ImageFilter.GaussianBlur(6 * k)), lambda v: v // 4)); cv.alpha_composite(pill)
+    bx = px + 40 * k; cv.alpha_composite(mark, (bx, py + (ph - mark.height) // 2))
+    if brand:
+        ImageDraw.Draw(cv).text((bx + mark.width + 16 * k, py + ph / 2 + k), brand, font=fb, fill=THEME['brand'] + (255,), anchor='lm')
+    pillbox = (px // k, py // k, (px + pw) // k, (py + ph) // k)
+    for name, b in (('khối chữ', block), ('logo', pillbox)):
+        hit = int((M[b[1]:b[3], b[0]:b[2]] > 0.15).sum())
+        if hit:
+            raise SystemExit(f'LỖI: {name} đè lên người mẫu ({hit}px). Chừa khoảng trống phía trên đầu (đỉnh nơ cách mép trên ≥ 125px) hoặc dời crop.')
+        for zn, (a0, b0, a1, b1) in zones(ch):
+            if b[0] < a1 and a0 < b[2] and b[1] < b1 and b0 < b[3]:
+                raise SystemExit(f'LỖI: {name} nằm trong vùng nhãn Shopee {zn}. Không giao ảnh này.')
+    return cv.convert('RGB').resize((1200, ch), Image.LANCZOS)
+
+
 def compose(photo, pm=None, ch=1200):
     """ch = canvas height: 1200 for 1:1, 1600 for 3:4 (width is always 1200).
+    style "plain" (config) -> compose_plain: no card, logo pill centred on top, bare text on the photo.
     Card on the right, just below zone 03: brand row (logo mark + shop name), headline, size panel.
     Optional second card of the same width under it: "MÀU CÓ SẴN" + overlapping colour circles."""
+    if CFG.get('style') == 'plain':
+        return compose_plain(photo, pm, ch)
     k = 2; W = 1200 * k; HH = ch * k
     cv = photo.resize((W, HH), Image.LANCZOS).convert('RGB').filter(ImageFilter.UnsharpMask(radius=2, percent=40, threshold=2))
     M = person_canvas(pm, ch)

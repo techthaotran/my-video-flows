@@ -52,6 +52,15 @@ Toạ độ đo từ sơ đồ người dùng gửi; nếu Shopee đổi vị tr
 - **Toàn bộ nội dung chữ do người dùng truyền vào** (`headline`, `highlight`, `material`, `swatches`, `swatch_label`). Không tự bịa thông số (chất liệu, size, giá). Thiếu thông tin thì hỏi.
 - **Chữ phải căn giữa trong thẻ** - đo lề trái/phải sau khi dựng, lệch > 4px là sửa.
 
+## Kiểu `plain` (không thẻ nền, logo giữa trên)
+Dùng khi người dùng muốn "tag không có background" và "logo ngay giữa" (giống ảnh bìa ghép đôi vàng + đỏ cam). Bật bằng `"style": "plain"` trong config; mặc định vẫn là thẻ trắng (`"card"`).
+- **Logo:** viên nang trắng ở giữa mép trên (y 10-114, x ~375-825): dấu tròn "tn" + tên shop. Nằm ngoài vùng nhãn 01 và 03.
+- **Chữ:** `tag_lines` (mỗi dòng 1 chuỗi, dòng bắt đầu bằng `*` là dòng nhấn màu vàng, to nhất), trắng + bóng đổ mềm, căn giữa trong cột trống bên phải người mẫu. Dòng trắng cùng cỡ (tối đa 64px), dòng nhấn tối đa 130px; tất cả tự co vừa cột. `tag_rows` (mặc định y 470-810 trên 1:1) là dải hàng để đo bề rộng người mẫu và căn khối chữ giữa dải đó.
+- **Chừa chỗ trên đầu:** logo chiếm y đến 114, nên đỉnh nơ/tóc phải cách mép trên ≥ 125px (crop lấy từ đỉnh đầu trở lên, vd ảnh 2048 có đỉnh nơ ở y=266: `crop_w` 1560, `crop` [488, 100]). Script báo lỗi nếu logo hoặc khối chữ đè người mẫu hay vùng nhãn.
+- **Áo không bị cắt:** crop phải gồm trọn gấu áo và bàn tay nắm gấu (ảnh 2048 có gấu ở y ~1710, tay ~1760): dùng `crop_w` ≥ 1700, `crop` [328, 60], rồi xem ảnh cuối. Crop rộng thì người nhỏ lại, cột chữ hẹp (~300px) nên tách dòng nhấn thành 2 dòng `*` ngắn (`"*TÔN EO"`, `"*THON"`) thay vì một dòng dài (dưới 72px script báo lỗi).
+- **Giới hạn:** chữ không nền đọc kém hơn thẻ trắng ở ô 188px. Luôn thu về 188px để kiểm tra; không đọc được thì quay về `"card"`. Không dùng cho nền sáng chói. Quy tắc tiêu đề ≥ 84px của thẻ không áp dụng, nhưng dòng nhấn vẫn không nhỏ hơn 72px.
+- Không có `swatches` ở kiểu này.
+
 ## Logo
 - Logo cố định của shop Thảo Ngọc Fashion: `references/logo-thao-ngoc.png` (đen, nền trong suốt). Dùng mặc định, không cần truyền. Script tự cắt khối mực trên cùng (dấu tròn) và tô theo màu `logo` của THEME (mặc định đen).
 - Muốn đổi logo shop khác: đặt PNG nền trong suốt vào `references/` rồi truyền `logo_file` và `brand` trong config. Từ ảnh logo nền trắng, tách nền bằng cách lấy độ tối làm alpha (alpha = (235 - độ sáng) / 215).
