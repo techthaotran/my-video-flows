@@ -1,0 +1,40 @@
+{
+  "name": "A009-reel-gu01",
+  "template_draft": "ao-xanh-reel-1202",
+  "assets_dir": "~/Movies/A009-reel-assets/gu01",
+  "logo": "~/Movies/ao-xanh-reel-assets/logo.png",
+  "speed": 0.75,
+  "clips": {
+    "hong": "~/MyWork/my-video-flows/output/video/reel/A009/hong-10s.mp4",
+    "xanh": "~/MyWork/my-video-flows/output/video/reel/A009/xanh-5s.mp4",
+    "xanh-non": "~/MyWork/my-video-flows/output/video/reel/A009/gemini_generated_video_653db4d1.mp4",
+    "hong-dao": "~/MyWork/my-video-flows/output/video/reel/A009/gemini_generated_video_edc17f8e.mp4"
+  },
+  "music": {
+    "file": "~/Movies/A009-reel-assets/one-of-the-girls.m4a",
+    "beats": "~/Movies/A009-reel-assets/gu01/beats.json",
+    "drop_time": 56.10,
+    "step": 2
+  },
+  "drop_beat": 4,
+  "hook": { "title": "ÁO BÀ BA GẤM", "sub": "Mặc lên sang đến vậy sao?" },
+  "shots": [
+    { "beats": [0, 2], "clip": "hong", "in": 6.0, "zoom": [1.45, 1.52], "y": -0.20 },
+    { "beats": [2, 4], "clip": "xanh-non", "in": 5.9, "zoom": [1.90, 1.98], "y": 0.70 },
+    { "beats": [4, 7], "clip": "hong", "in": 0.0, "zoom": [1.00, 1.06], "title": "Gấm hoa chìm", "sub": "ÁNH LỤA NHẸ NHÀNG" },
+    { "beats": [7, 10], "clip": "hong", "in": 2.02, "zoom": [1.08, 1.00], "title": "Dáng chiết eo", "sub": "TÔN EO THON GỌN" },
+    { "beats": [10, 13], "clip": "hong", "in": 4.05, "zoom": [1.00, 1.06], "title": "Hồng phấn", "sub": "NGỌT NGÀO, NỮ TÍNH" },
+    { "beats": [13, 16], "clip": "xanh", "in": 0.0, "zoom": [1.00, 1.06], "title": "Xanh ngọc", "sub": "TƯƠI MÁT, TÔN DA" },
+    { "beats": [16, 19], "clip": "xanh-non", "in": 5.3, "zoom": [1.80, 1.88], "y": 0.68, "title": "Hàng nút ngọc", "sub": "TỈ MỈ TỪNG CHI TIẾT" },
+    { "beats": [19, 22], "clip": "xanh", "in": 1.45, "zoom": [1.14, 1.06], "y": -0.04, "title": "Nét duyên Việt", "sub": "PHỐI QUẦN SUÔNG TRẮNG" }
+  ],
+  "end_card": {
+    "beats": [22, 27],
+    "sides": [
+      { "clip": "hong-dao", "in": 0.0, "label": "HỒNG PHẤN" },
+      { "clip": "xanh", "in": 0.0, "label": "XANH NGỌC" }
+    ],
+    "cta": "ĐẶT MUA NGAY",
+    "cta_sub": "Nhắn Thảo Ngọc chọn màu và size"
+  }
+}
