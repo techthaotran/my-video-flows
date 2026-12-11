@@ -64,6 +64,8 @@ Chỉ một màu áo thì 2 khung vòm dùng hai dáng khác nhau, nhãn ghi the
 - **Logo:** trắng nhỏ góc trên phải khi chạy cảnh (đáy màn hình bị caption che), đậm giữa mép trên ở khung kết.
 - **Cận thân áo:** zoom khoảng 1,9 và `y` khoảng 0,7 (dương là đẩy hình lên). Soát để không còn cằm hay môi ở mép trên.
 - **Màu:** ấm và nét hơn một chút, giữ đúng màu áo thật.
+- **Thứ tự màu mạch lạc:** Với video 2 màu, chạy hết trọn bộ **Màu 1 (kể cả 2 cảnh Hook)** rồi mới bắt đầu xuất hiện **Màu 2** — không xen Màu 2 vào giữa phần Hook.
+- **Logo che góc watermark (khi clip có vệt làm mờ góc dưới phải):** Nếu người dùng muốn che gọn vùng xóa watermark góc dưới phải (`x=835..995, y=1675..1850`), bỏ logo góc trên phải và thay `logo-corner.png` bằng thẻ logo bo góc của shop đặt đè chính xác lên góc dưới phải (`cx=915, cy=1762`).
 
 ## Config
 
