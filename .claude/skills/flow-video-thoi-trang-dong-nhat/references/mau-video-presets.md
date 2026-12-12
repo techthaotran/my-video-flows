@@ -1,6 +1,6 @@
-# 6 Mẫu Video Thời Trang Chuẩn (từ `output/video/video-gu`)
+# 7 Mẫu Video Thời Trang Chuẩn (từ `output/video/video-gu`)
 
-Dùng tài liệu này khi người dùng chọn tạo video theo một trong 6 mẫu có sẵn (`1.mp4` đến `6.mp4`). Mỗi mẫu đã tối ưu thành **5–6 cảnh ngắn (4–5 giây/cảnh)** để vừa giữ đồng nhất 100% mặt + trang phục trên Google Flow, vừa đủ nguyên liệu cắt ghép thành reel 14–18 giây đúng nhịp.
+Dùng tài liệu này khi người dùng chọn tạo video theo một trong 7 mẫu có sẵn (`1.mp4` đến `7.mp4`). Mỗi mẫu đã tối ưu thành **5–6 cảnh ngắn (4–5 giây/cảnh)** để vừa giữ đồng nhất 100% mặt + trang phục trên Google Flow, vừa đủ nguyên liệu cắt ghép thành reel 14–18 giây đúng nhịp.
 
 ---
 
@@ -93,3 +93,19 @@ Dùng tài liệu này khi người dùng chọn tạo video theo một trong 6 
 | 3 | Trung cảnh (Medium) | Vừa đi chậm vừa đưa tay vuốt mái tóc bay trong gió, ánh mắt nhìn xa rồi quay lại cười | Master Chính Diện + `reference_previous` |
 | 4 | Cận chi tiết (Detail Close-up) | Lia máy chậm vào phần eo/thắt lưng/cúc áo và túi xách trên tay, ánh sáng bắt nhẹ lên chất vải | Master Chính Diện (crop chi tiết) + `reference_previous` |
 | 5 | Trung cận (MCU — Đeo kính râm) | Đeo kính râm đen, tựa cột đèn khoanh tay, nở nụ cười "cool chic" chốt cảnh | Master Chính Diện + Kính râm + `reference_previous` |
+
+---
+
+## Mẫu 7 (`7.mp4`) — Indochine / Nhà Cổ Á Đông
+- **Không khí:** Dịu dàng, đoan trang, quý phái, hoài cổ Á Đông với **ánh mắt e thẹn, khép hờ mi nhẹ và nụ cười duyên kín đáo** — đặc biệt hợp áo bà ba, áo dài cách tân, trang phục lụa/gấm truyền thống.
+- **Bối cảnh:** Tường vàng hoàng thổ có mái ngói cổ & lá xanh, ghế gỗ tối màu cạnh bụi cây lá to có nắng xiên, hiên cửa gỗ nâu trầm nền gạch bông phong cách nhà cổ / Indochine.
+- **Ánh sáng & máy:** Ánh sáng tự nhiên ban ngày có nắng xiên nhẹ (tôn độ bóng mịn và họa tiết dệt chìm của vải lụa/gấm), máy tĩnh hoặc push-in rất chậm, nhịp cử chỉ khoan thai, mềm mại.
+- **Lưu ý đồng bộ (rút kinh nghiệm từ bản gốc):** Khóa cố định phụ kiện (chuỗi vòng ngọc trai, giỏ cói quai ngọc trai buộc nơ) ngay từ Master Look ở tất cả các cảnh; bổ sung 1 cảnh toàn thân và 1 cảnh cận chi tiết vải để đủ cỡ cảnh bán hàng.
+
+| Cảnh | Cỡ cảnh & Góc máy | Hành động & Cảm xúc | Ghi chú Keyframe |
+|---|---|---|---|
+| 1 | Trung cảnh (Medium, từ đùi lên) | Đứng hơi nghiêng trước tường vàng & lá xanh, một tay xách giỏ cói cố định, tay kia đưa nhẹ lên gần thái dương che nắng; **ánh mắt e thẹn hơi cụp xuống rồi ngước nhẹ nhìn ống kính, nở nụ cười duyên kín đáo, quý phái** | Master Chính Diện + `assets/background/indochine-tuong-vang-1.jpg` |
+| 2 | Toàn thân (Full-body) | Đứng trước hiên cửa gỗ nhà cổ nền gạch bông, hai tay nâng nhẹ quai giỏ cói trước thân khoe trọn phom áo và quần lụa ống rộng; **nghiêng nhẹ đầu, ánh mắt e ấp nhìn lệch sang bên rồi quay về mỉm cười duyên quý phái** | Master Chính Diện + `assets/background/indochine-cua-go-2.jpg` + `reference_previous` |
+| 3 | Trung cảnh ngồi (Seated Medium, góc nghiêng 3/4) | Ngồi nghiêng duyên dáng trên ghế gỗ cạnh chậu cây xanh có nắng xiên, giỏ cói đặt cố định trên bàn/đôn gỗ phía trước; **khép hờ hàng mi thư thái rồi từ từ mở mắt, ánh mắt e thẹn nhìn ra hướng nắng kèm nụ cười mỉm thanh tao, quý phái** | Master Chính Diện + `assets/background/indochine-ghe-go-3.jpg` + `reference_previous` |
+| 4 | Cận chi tiết / Trung cận (Detail / MCU) | Lia máy chậm vào cổ áo, hàng cúc bọc, chuỗi ngọc trai và họa tiết dệt nổi trên nền vải lụa dưới ánh nắng xiên, thoáng thấy **nụ cười duyên nhẹ và đường cằm thanh tú** (tay giữ nguyên vị trí, không che ngực áo) | Master Chính Diện (crop chi tiết) + `assets/background/indochine-ghe-go-3.jpg` + `reference_previous` |
+| 5 | Trung cảnh (Medium) | Trước cửa gỗ nhà cổ với nắng nhẹ xiên lên vai áo; **cúi nhẹ ánh mắt e thẹn trong tích tắc rồi ngước nhìn thẳng ống kính, nở nụ cười duyên đằm thắm, quý phái chốt cảnh** (nếu thêm chữ hậu kỳ thì đặt 1/3 trên/dưới, tránh che ngực áo) | Master Chính Diện + `assets/background/indochine-cua-go-2.jpg` + `reference_previous` |

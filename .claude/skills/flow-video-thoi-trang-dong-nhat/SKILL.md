@@ -1,6 +1,6 @@
 ---
 name: flow-video-thoi-trang-dong-nhat
-description: Tạo video lookbook thời trang dọc 9:16 trên Google Flow với độ đồng nhất cao về khuôn mặt người mẫu, trang phục và ánh sáng qua nhiều cảnh, phỏng theo phong cách quay, góc máy và cảm xúc của 6 video mẫu (1.mp4-6.mp4 trong output/video/video-gu) hoặc một video mẫu mới bất kỳ. Bắt buộc có 2 bước xét duyệt (duyệt kịch bản + Master Look, rồi duyệt toàn bộ ảnh Keyframe 0 credit) trước khi tốn credit tạo video. Dùng khi người dùng muốn tạo video thời trang đồng nhất nhân vật/trang phục trên Google Flow, chọn tạo theo mẫu 1-6, hoặc muốn duyệt kịch bản và ảnh từng cảnh trước khi quay video.
+description: Tạo video lookbook thời trang dọc 9:16 trên Google Flow với độ đồng nhất cao về khuôn mặt người mẫu, trang phục và ánh sáng qua nhiều cảnh, phỏng theo phong cách quay, góc máy và cảm xúc của 7 video mẫu (1.mp4-7.mp4 trong output/video/video-gu) hoặc một video mẫu mới bất kỳ. Bắt buộc có 2 bước xét duyệt (duyệt kịch bản + Master Look, rồi duyệt toàn bộ ảnh Keyframe 0 credit) trước khi tốn credit tạo video. Dùng khi người dùng muốn tạo video thời trang đồng nhất nhân vật/trang phục trên Google Flow, chọn tạo theo mẫu 1-7, hoặc muốn duyệt kịch bản và ảnh từng cảnh trước khi quay video.
 ---
 
 # Tạo video thời trang đồng nhất trên Google Flow
@@ -18,13 +18,14 @@ Skill này tạo chuỗi clip thời trang dọc `9:16` trên Google Flow giữ 
 
 Cần có trước khi bắt đầu:
 1. **Chọn phong cách video mẫu:**
-   - Chọn **1 trong 6 mẫu có sẵn** trong `output/video/video-gu/` (xem chi tiết tại `references/mau-video-presets.md`):
+   - Chọn **1 trong 7 mẫu có sẵn** trong `output/video/video-gu/` (xem chi tiết tại `references/mau-video-presets.md`):
      - **Mẫu 1 (`1.mp4`) — Street Luxury Editorial:** Dạo phố vỉa hè sang trọng, ánh sáng dịu, bokeh hậu cảnh, bước đi chậm nhìn xa rồi quay sang cười nhẹ, vuốt tóc, ôm túi.
      - **Mẫu 2 (`2.mp4`) — Café Lifestyle Storytelling:** Bước qua cửa kính, ngồi ghế gỗ ngoài trời cười tươi, đứng quầy xem menu, đi cầu thang gỗ vịn lan can, đứng trước thang máy.
      - **Mẫu 3 (`3.mp4`) — Indoor POV Get-Ready / Try-on:** Trong phòng tông be ấm, máy tĩnh + zoom cận/toàn thân, đeo khuyên tai, chỉnh cạp váy, xoay lưng khoe dáng, nhấc chân khoe giày.
      - **Mẫu 4 (`4.mp4`) — Styling 1 Set 2 Phong Cách:** Phòng tối giản kem-gỗ, khoe dáng toàn thân + xoay lưng + cận mặt, đổi phụ kiện theo 2 mood (ví dụ: Dạo phố vs Đi biển).
      - **Mẫu 5 (`5.mp4`) — Outdoor Café Facade Lookbook:** Trước mặt tiền tiệm bánh/café cửa gỗ kính, đổi liên tục cận mặt → trung cảnh → toàn thân → góc nghiêng 90°, nháy mắt, tựa tay khung cửa.
      - **Mẫu 6 (`6.mp4`) — Street Chic / Urban Motion:** Đường phố có xe cộ mờ phía sau, bước đi dọc vỉa hè, tựa cột đèn, cận chi tiết eo/thắt lưng/túi, đeo kính râm thần thái.
+     - **Mẫu 7 (`7.mp4`) — Indochine / Nhà Cổ Á Đông:** Tường vàng ngói cổ & lá xanh, ghế gỗ nắng xiên tôn chất vải lụa/gấm, cửa gỗ nhà cổ nền gạch bông; cử chỉ chậm rãi, đoan trang, quý phái (rất hợp áo bà ba, áo dài cách tân).
    - **Hoặc** người dùng gửi **1 video mẫu mới bất kỳ** → Đọc video bằng `read_file` để rút ra danh sách cảnh, góc máy và biểu cảm tương ứng.
 2. **Ảnh người mẫu** (rõ mặt, ánh sáng đều) và **Ảnh trang phục** (rõ phom, màu, họa tiết). Nếu người mẫu đã mặc sẵn trang phục trong ảnh thì dùng thẳng làm ứng viên Master Look.
 3. **Bối cảnh & phụ kiện mong muốn** (nếu không cung cấp thì lấy theo phong cách của mẫu đã chọn).

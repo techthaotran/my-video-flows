@@ -374,13 +374,15 @@ def text(content, font, size, y, start, end, color=WHITE, x=0.0, pill=False, fad
     return s
 
 hook = C['hook']
-top = [text(hook['title'], SERIF, hook.get('size', 17), -0.43, 0, DROP, fade=False, spacing=0.04)]
-sub = [text(hook['sub'], SCRIPT, 15, -0.57, 0, DROP, color=CREAM, fade=False)]
+ty_top, ty_sub = C.get('text_y', [-0.45, -0.57])
+ty_hook = C.get('hook_y', ty_top + 0.02 if 'text_y' not in C else ty_top)
+top = [text(hook['title'], SERIF, hook.get('size', 17), ty_hook, 0, DROP, fade=False, spacing=0.04)]
+sub = [text(hook['sub'], SCRIPT, 15, ty_sub, 0, DROP, color=CREAM, fade=False)]
 for s in SHOTS:
     if s.get('title'):
-        top.append(text(s['title'], SCRIPT, 20, -0.45, *s['beats']))
+        top.append(text(s['title'], SCRIPT, 20, ty_top, *s['beats']))
     if s.get('sub'):
-        sub.append(text(s['sub'], BODY, 9, -0.57, *s['beats'], color=CREAM))
+        sub.append(text(s['sub'], BODY, 9, ty_sub, *s['beats'], color=CREAM))
 top.append(text(END['cta'], BODY, 11, -0.742 if STACK else -0.575, END_FROM, END_TO, color=WHITE, pill=True))
 sub.append(text(END['cta_sub'], BODY, 9, -0.892 if STACK else -0.735, END_FROM + 1, END_TO, color=INK, plain=True))
 _, LBL, _ = end_layout() if not STACK else (None, [], 0)
