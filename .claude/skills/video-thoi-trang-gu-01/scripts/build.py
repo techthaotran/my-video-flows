@@ -13,6 +13,8 @@ FPS, W, H = 24, 1080, 1920
 MARKER = 'made_by_video_gu_01.txt'
 FONT_DIR = '/System/Library/Fonts/Supplemental/'
 BODY, SERIF, SCRIPT = FONT_DIR + 'Georgia.ttf', FONT_DIR + 'Baskerville.ttc', FONT_DIR + 'SnellRoundhand.ttc'
+TITLE_FONT, HOOK_SUB_FONT = FONT_DIR + 'STIXTwoText-Italic.ttf', FONT_DIR + 'STIXTwoMath.otf'
+BORDER_RGB, BORDER_HEX, BORDER_W = [0.34117648, 0.19215687, 0.19215687], '#573131', 0.055
 WHITE, CREAM, INK = [1, 1, 1], [1.0, 0.91, 0.82], [0.36, 0.07, 0.14]
 LIGHT_BLUR = '4385631'
 GRADE = 'eq=contrast=1.06:saturation=1.10:gamma=0.98,colorbalance=rm=0.025:bm=-0.025:rh=0.01:bh=-0.01'
@@ -356,12 +358,15 @@ def text(content, font, size, y, start, end, color=WHITE, x=0.0, pill=False, fad
              'font': {'path': font, 'id': ''},
              'fill': {'alpha': 1.0, 'content': {'render_type': 'solid', 'solid': {'alpha': 1.0, 'color': color}}}}
     if not flat:
+        style['strokes'] = [{'width': BORDER_W, 'mode': 0,
+                             'content': {'render_type': 'solid', 'solid': {'color': BORDER_RGB}}}]
         style['shadows'] = [{'alpha': 0.55, 'angle': -45.0, 'distance': 4.0, 'smoothing': 0.6,
                              'content': {'render_type': 'solid', 'solid': {'color': [0.08, 0.04, 0.05]}}}]
     m.update(id=uid(), content=json.dumps({'text': content, 'styles': [style]}, ensure_ascii=False), font_path=font,
              font_size=size, alignment=1, letter_spacing=spacing, line_spacing=0.02, has_shadow=not flat,
              shadow_color='#14090c', shadow_alpha=0.55, shadow_smoothing=0.6, shadow_distance=4.0,
-             shadow_angle=-45.0, line_max_width=0.9)
+             shadow_angle=-45.0, border_width=BORDER_W if not flat else 0.0,
+             border_color=BORDER_HEX if not flat else '', border_alpha=1.0, border_mode=0, line_max_width=0.9)
     if pill:
         m.update(background_style=1, background_color='#5C1224', background_alpha=1.0, background_round_radius=1.0,
                  background_width=0.22, background_height=0.26, check_flag=m.get('check_flag', 7) | 16)
@@ -376,11 +381,12 @@ def text(content, font, size, y, start, end, color=WHITE, x=0.0, pill=False, fad
 hook = C['hook']
 ty_top, ty_sub = C.get('text_y', [-0.45, -0.57])
 ty_hook = C.get('hook_y', ty_top + 0.02 if 'text_y' not in C else ty_top)
-top = [text(hook['title'], SERIF, hook.get('size', 17), ty_hook, 0, DROP, fade=False, spacing=0.04)]
-sub = [text(hook['sub'], SCRIPT, 15, ty_sub, 0, DROP, color=CREAM, fade=False)]
+top = [text(hook['title'], TITLE_FONT, hook.get('size', 14), ty_hook, 0, DROP, fade=False, spacing=0.04)]
+sub = [text(hook['sub'], HOOK_SUB_FONT, 12, ty_sub, 0, DROP, color=CREAM, fade=False)]
 for s in SHOTS:
     if s.get('title'):
-        top.append(text(s['title'], SCRIPT, 20, ty_top, *s['beats']))
+        tsize = s.get('title_size', 18 if len(s['title']) > 15 else 20)
+        top.append(text(s['title'], TITLE_FONT, tsize, ty_top, *s['beats']))
     if s.get('sub'):
         sub.append(text(s['sub'], BODY, 9, ty_sub, *s['beats'], color=CREAM))
 top.append(text(END['cta'], BODY, 11, -0.742 if STACK else -0.575, END_FROM, END_TO, color=WHITE, pill=True))

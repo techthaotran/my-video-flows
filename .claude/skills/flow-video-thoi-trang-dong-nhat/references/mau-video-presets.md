@@ -1,6 +1,6 @@
-# 7 Mẫu Video Thời Trang Chuẩn (từ `output/video/video-gu`)
+# 9 Mẫu Video Thời Trang Chuẩn (từ `output/video/video-gu`)
 
-Dùng tài liệu này khi người dùng chọn tạo video theo một trong 7 mẫu có sẵn (`1.mp4` đến `7.mp4`). Mỗi mẫu đã tối ưu thành **5–6 cảnh ngắn (4–5 giây/cảnh)** để vừa giữ đồng nhất 100% mặt + trang phục trên Google Flow, vừa đủ nguyên liệu cắt ghép thành reel 14–18 giây đúng nhịp.
+Dùng tài liệu này khi người dùng chọn tạo video theo một trong 9 mẫu có sẵn (`1.mp4` đến `9.mp4`). Mỗi mẫu đã tối ưu thành **5–6 cảnh ngắn (4–5 giây/cảnh)** (riêng mẫu nhiều màu/nhiều bộ `8.mp4`, `9.mp4` có thể mở rộng theo số bộ người dùng chọn) để vừa giữ đồng nhất 100% mặt + trang phục trên Google Flow, vừa đủ nguyên liệu cắt ghép thành reel 14–23 giây đúng nhịp.
 
 ---
 
@@ -109,3 +109,37 @@ Dùng tài liệu này khi người dùng chọn tạo video theo một trong 7 
 | 3 | Trung cảnh ngồi (Seated Medium, góc nghiêng 3/4) | Ngồi nghiêng duyên dáng trên ghế gỗ cạnh chậu cây xanh có nắng xiên, giỏ cói đặt cố định trên bàn/đôn gỗ phía trước; **khép hờ hàng mi thư thái rồi từ từ mở mắt, ánh mắt e thẹn nhìn ra hướng nắng kèm nụ cười mỉm thanh tao, quý phái** | Master Chính Diện + `assets/background/indochine-ghe-go-3.jpg` + `reference_previous` |
 | 4 | Cận chi tiết / Trung cận (Detail / MCU) | Lia máy chậm vào cổ áo, hàng cúc bọc, chuỗi ngọc trai và họa tiết dệt nổi trên nền vải lụa dưới ánh nắng xiên, thoáng thấy **nụ cười duyên nhẹ và đường cằm thanh tú** (tay giữ nguyên vị trí, không che ngực áo) | Master Chính Diện (crop chi tiết) + `assets/background/indochine-ghe-go-3.jpg` + `reference_previous` |
 | 5 | Trung cảnh (Medium) | Trước cửa gỗ nhà cổ với nắng nhẹ xiên lên vai áo; **cúi nhẹ ánh mắt e thẹn trong tích tắc rồi ngước nhìn thẳng ống kính, nở nụ cười duyên đằm thắm, quý phái chốt cảnh** (nếu thêm chữ hậu kỳ thì đặt 1/3 trên/dưới, tránh che ngực áo) | Master Chính Diện + `assets/background/indochine-cua-go-2.jpg` + `reference_previous` |
+
+---
+
+## Mẫu 8 (`8.mp4`) — Sweet Girl Multi-Outfit Try-on (Hook giơ móc 3 bộ / 3 màu)
+- **Không khí:** Ngọt ngào, trẻ trung, gần gũi kiểu thử đồ tại nhà (try-on haul). Rất mạnh cho bán hàng TikTok/Shopee khi cần giới thiệu **1 mẫu nhiều màu (2–3 màu)** hoặc **3 set đồ khác nhau** trong cùng 1 clip.
+- **Bối cảnh:** Phòng khách căn hộ tối giản kiểu Hàn (tường trắng kem, sofa vải bouclé trắng kèm chậu cây xanh bên trái, gương đứng viền gỗ bo vòm bên phải, thảm dệt màu be). Khi áp dụng cho **áo bà ba truyền thống/gấm lụa**, có thể giữ đúng nhịp quay & bố cục nhưng đổi nền sang phòng/hiên nhà tối giản có chi tiết gỗ, mành tre hoặc bình hoa tươi cho hợp hồn Việt.
+- **Ánh sáng & máy:** Ánh sáng tự nhiên cửa sổ dịu, sạch màu vải; máy tĩnh cố định góc khung, jump-cut gọn giữa Trung cảnh → Toàn thân → Cận chi tiết chất liệu.
+- **Lưu ý ứng dụng & đồng bộ:** Mỗi bộ/màu phải có **Master Look riêng** (giữ nguyên mặt, tóc, chiều cao, khoảng cách máy và bối cảnh bằng `outfit` + `reference_images` từ Màu 1). Với **áo bà ba**, thay các động tác babydoll (kéo dây vai, khoe hở lưng) bằng cử chỉ vuốt nhẹ tà áo, chạm hàng nút và xoay nhẹ khoe chiết eo & ống quần lụa.
+
+| Cảnh | Cỡ cảnh & Góc máy | Hành động & Cảm xúc | Ghi chú Keyframe |
+|---|---|---|---|
+| 1 | Trung cảnh (Medium — Hook giơ móc) | Người mẫu mặc sẵn Bộ/Màu 1, hai tay giơ 2 móc gỗ treo Bộ/Màu 2 và 3 trước ống kính, mỉm cười rạng rỡ lắc nhẹ móc áo | Master Bộ 1 + ảnh gốc Bộ 2 & 3 (hoặc tách cảnh nếu AI khó giữ đúng họa tiết trên móc) |
+| 2 | Toàn thân (Full-body — Bộ/Màu 1) | Đứng chính diện khoe trọn phom Bộ 1, tay xách túi cố định 1 bên, bước nhẹ tạo độ bay tà váy/áo, mỉm cười tự nhiên | Master Chính Diện (Bộ 1) + Phòng tối giản |
+| 3 | Cận chi tiết (Detail Close-up — Bộ/Màu 1) | Cận phần cổ áo, hàng cúc/bèo ngực, chất vải và phụ kiện (kính/dây chuyền) dưới ánh sáng mềm | Master Bộ 1 (crop chi tiết) + `reference_previous` |
+| 4 | Toàn thân → Trung cảnh (Bộ/Màu 2) | Đổi sang Bộ/Màu 2 trên cùng bối cảnh & vị trí máy; bước tiến nhẹ về phía camera khoe phom dáng và độ rủ vải | Master Chính Diện (Bộ 2, khóa chiều cao theo Bộ 1) |
+| 5 | Cận chi tiết (Detail Close-up — Bộ/Màu 2) | Cận chất liệu, họa tiết xếp ly/dệt vải và điểm nhấn vai hoặc hàng nút áo Bộ 2 | Master Bộ 2 (crop chi tiết) + `reference_previous` |
+| 6 | Toàn thân → Trung cảnh chốt (Bộ/Màu 3) | Đổi sang Bộ/Màu 3; bước xoay nhẹ tạo độ bay tà áo/váy, quay lại mỉm cười ngọt ngào chạm nhẹ má hoặc cầm tà áo chốt cảnh | Master Chính Diện (Bộ 3, khóa chiều cao theo Bộ 1) |
+
+---
+
+## Mẫu 9 (`9.mp4`) — Princess Vibe Soft Lookbook (Hook giơ móc 2 bộ / 2 màu + Show phụ kiện)
+- **Không khí:** Tiểu thư, mộng mơ, dịu dàng, thướt tha. Nhịp chậm rãi và giàu cảm xúc hơn `8.mp4`, phù hợp cho **2 màu / 2 set lụa pastel mềm mại** hoặc **áo bà ba lụa tơ/gấm pastel** phối phụ kiện đồng bộ.
+- **Bối cảnh:** Phòng tối giản sáng sạch (sofa trắng, gương vòm gỗ, cây xanh, ánh sáng cửa sổ mềm); hoặc đổi sang góc phòng/hiên gỗ sáng tông kem khi quay áo bà ba truyền thống.
+- **Ánh sáng & máy:** Ánh sáng mềm, dịu mắt, máy tĩnh hoặc đẩy chậm rất nhẹ; chuyển cảnh êm, xen 1 cảnh riêng giơ phụ kiện đi kèm.
+- **Lưu ý ứng dụng & đồng bộ:** Khóa cố định phụ kiện (túi mini, guốc/giày, quạt xếp/nón lá...) trên cùng 1 bên tay xuyên suốt các cảnh của mỗi bộ. Nếu áp dụng cho **áo bà ba**, cảnh 3 có thể giơ **guốc mộc + túi cói/ngọc trai hoặc quạt xếp** thay cho giày cao gót.
+
+| Cảnh | Cỡ cảnh & Góc máy | Hành động & Cảm xúc | Ghi chú Keyframe |
+|---|---|---|---|
+| 1 | Trung cảnh (Medium — Hook giơ móc) | Người mẫu mặc sẵn Bộ/Màu 1, một tay giơ móc gỗ treo Bộ/Màu 2 khoe trước ống kính, mỉm cười dịu dàng | Master Bộ 1 + ảnh gốc Bộ 2 |
+| 2 | Trung cảnh → Toàn thân (Bộ/Màu 1) | Vén nhẹ lọn tóc, lùi dáng toàn thân khoe phom Bộ 1, một tay cầm túi nhỏ cố định, bước nhẹ khoan thai | Master Chính Diện (Bộ 1) + Phòng tối giản |
+| 3 | Trung cảnh (Medium — Show phụ kiện) | Một tay giơ túi xách nhỏ, tay kia giơ đôi giày/guốc phối kèm (hoặc quạt xếp/phụ kiện) ngang ngực, cười tươi giới thiệu set phối | Master Bộ 1 + ảnh gốc phụ kiện + `reference_previous` |
+| 4 | Cận chi tiết (Detail Close-up — Bộ/Màu 1) | Cận cổ áo, viền ren/hàng nút bọc và vân vải lụa mềm dưới ánh sáng tự nhiên (tay giữ gọn, không che ngực áo) | Master Bộ 1 (crop chi tiết) + `reference_previous` |
+| 5 | Toàn thân góc 3/4 (Full-body — Bộ/Màu 2) | Đổi sang Bộ/Màu 2 trên cùng bối cảnh & chiều cao; đứng góc 3/4 xoay nhẹ vai nhìn lại ống kính khoe phom dáng và độ bồng/bay của tà | Master Chính Diện / Nghiêng 3/4 (Bộ 2, khóa theo Bộ 1) |
+| 6 | Trung cảnh → Toàn thân chốt (Bộ/Màu 2) | Quay về chính diện, hai tay nâng/giữ nhẹ tà váy hoặc tà áo, nở nụ cười dịu dàng chốt cảnh | Master Chính Diện (Bộ 2) + `reference_previous` |

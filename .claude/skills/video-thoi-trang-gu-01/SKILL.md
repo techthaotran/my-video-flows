@@ -42,25 +42,30 @@ Gọi `PY=~/.venvs/video-gu/bin/python` và `S=.claude/skills/video-thoi-trang-g
 8. **Xuất:** người dùng bấm Export (1080P, 24fps) vào thư mục sản phẩm. Điều khiển giao diện để xuất hay thất bại.
 9. **Nén** khi được yêu cầu: `$S/compress.sh <video.mp4>`, thường giảm còn khoảng một nửa.
 
-## Cấu trúc video (27 nhịp, khoảng 18s)
+## Cấu trúc video (27 nhịp,)
 
-| Nhịp | Phần | Hình | Chữ |
-|---|---|---|---|
-| 0-4 | Hook | 2 cảnh cận, cắt thẳng: mặt rồi thân vải | Tên sản phẩm + câu hỏi gợi tò mò |
-| 4-13 | Màu 1 | Nhạc bung: loé trắng, punch zoom, người mẫu bước ra. 3 cảnh x 3 nhịp | Mỗi cảnh một ý: chất vải, phom, màu |
-| 13-22 | Màu 2 | 3 cảnh: toàn thân, cận chi tiết, nhìn nghiêng | Màu, chi tiết, cách phối |
-| 22-27 | Kết | Nền kem, 2 khung vòm đặt cạnh nhau | Logo, tên màu, nút CTA, dòng hướng dẫn |
+| Nhịp  | Phần  | Hình                                                                 | Chữ                                    |
+| ----- | ----- | -------------------------------------------------------------------- | -------------------------------------- |
+| 0-4   | Hook  | 2 cảnh cận, cắt thẳng: mặt rồi thân vải                              | Tên sản phẩm + câu hỏi gợi tò mò       |
+| 4-13  | Màu 1 | Nhạc bung: loé trắng, punch zoom, người mẫu bước ra. 3 cảnh x 3 nhịp | Mỗi cảnh một ý: chất vải, phom, màu    |
+| 13-22 | Màu 2 | 3 cảnh: toàn thân, cận chi tiết, nhìn nghiêng                        | Màu, chi tiết, cách phối               |
+| 22-27 | Kết   | Nền kem, 2 khung vòm đặt cạnh nhau                                   | Logo, tên màu, nút CTA, dòng hướng dẫn |
 
 Chỉ một màu áo thì 2 khung vòm dùng hai dáng khác nhau, nhãn ghi theo dáng.
 
 ## Quy tắc gu (mỗi quy tắc đến từ một lần người dùng chê)
 
 - **Tốc độ:** người mẫu 0,75x, nội suy khung hình sẵn trong file nên trên CapCut vẫn là 1x. Mỗi cảnh khoảng 2s. Bản 1x với cảnh 0,7-1,4s bị chê "nhanh".
+- **Không tự ý cắt video:** Giữ nguyên trọn vẹn thời lượng các clip người mẫu đã cung cấp, **tuyệt đối không tự ý cắt ngắn hay xén bớt clip** để ép nhịp. Chỉ cắt clip (ví dụ bỏ đoạn lỗi tay/lỗi hình hoặc rút ngắn) khi người dùng yêu cầu rõ ràng.
 - **Nhịp:** cắt đúng nhịp, chỉ một cú punch zoom lúc nhạc bung. Zoom giật mỗi nhịp gây mệt.
 - **Chuyển cảnh:** hook cắt thẳng, từ lúc nhạc bung dùng "Nhòe sáng" 0,5s. Đặt nó giữa hai cảnh hook sẽ loé trắng che mất áo.
 - **Không có đoạn người mẫu chào hoặc vẫy tay** ở cuối, người dùng không thích.
 - **Thoáng:** mỗi tầng một việc. Khung kết xếp logo, ảnh, tên màu, nút, dòng phụ từ trên xuống, không đè nhau. Bản logo đè ảnh và nút che tên màu bị chê "chật chội".
-- **Chữ:** tiêu đề Baskerville hoặc Snell Roundhand, dòng phụ Georgia in hoa cỡ 9 trở lên và ngắn hơn khoảng 25 ký tự. Font đủ dấu tiếng Việt.
+- **Chữ (chuẩn đồng nhất theo `ao-ba-ba-gam-hoa-nhi-1215-mau9-v4`):**
+  - Tiêu đề Hook & tiêu đề các cảnh: `STIXTwoText-Italic.ttf` (trắng `#FFFFFF`; Hook cỡ `14`, tiêu đề cảnh cỡ `20` — hạ xuống `18` nếu dài hơn 15 ký tự).
+  - Dòng phụ Hook: `STIXTwoMath.otf` cỡ `12`, màu kem `#FFE8D1` (tự ngắt xuống 2 dòng nếu dài quá ~22 ký tự để không tràn mép).
+  - Dòng phụ các cảnh: `Georgia.ttf` in hoa cỡ `9`, màu kem `#FFE8D1`, ngắn hơn khoảng 25 ký tự. Font đủ dấu tiếng Việt.
+  - **Viền (Border) & Bóng đổ (Shadow) bắt buộc** cho toàn bộ tiêu đề + dòng phụ (trừ chữ trên khung kết): viền màu nâu rượu vang `#573131` (`width: 0.055`, `alpha: 1.0`) + bóng đổ `#14090c` (`alpha: 0.55`, `distance: 4.0`, `smoothing: 0.6`, `angle: -45`), ghi đồng bộ cả trong `content.styles[0]` lẫn thuộc tính top-level (`border_width`, `border_color`, `border_alpha`, `has_shadow`) để CapCut hiển thị rõ trên mọi nền sáng.
 - **Logo:** trắng nhỏ góc trên phải khi chạy cảnh (đáy màn hình bị caption che), đậm giữa mép trên ở khung kết.
 - **Cận thân áo:** zoom khoảng 1,9 và `y` khoảng 0,7 (dương là đẩy hình lên). Soát để không còn cằm hay môi ở mép trên.
 - **Màu:** ấm và nét hơn một chút, giữ đúng màu áo thật.

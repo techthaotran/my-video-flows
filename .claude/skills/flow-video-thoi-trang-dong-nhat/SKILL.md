@@ -1,15 +1,16 @@
 ---
 name: flow-video-thoi-trang-dong-nhat
-description: Tạo video lookbook thời trang dọc 9:16 trên Google Flow với độ đồng nhất cao về khuôn mặt người mẫu, trang phục và ánh sáng qua nhiều cảnh, phỏng theo phong cách quay, góc máy và cảm xúc của 7 video mẫu (1.mp4-7.mp4 trong output/video/video-gu) hoặc một video mẫu mới bất kỳ. Bắt buộc có 2 bước xét duyệt (duyệt kịch bản + Master Look, rồi duyệt toàn bộ ảnh Keyframe 0 credit) trước khi tốn credit tạo video. Dùng khi người dùng muốn tạo video thời trang đồng nhất nhân vật/trang phục trên Google Flow, chọn tạo theo mẫu 1-7, hoặc muốn duyệt kịch bản và ảnh từng cảnh trước khi quay video.
+description: Tạo video lookbook thời trang dọc 9:16 trên Google Flow với độ đồng nhất cao về khuôn mặt người mẫu, trang phục và ánh sáng qua nhiều cảnh, phỏng theo phong cách quay, góc máy và cảm xúc của 9 video mẫu (1.mp4-9.mp4 trong output/video/video-gu) hoặc một video mẫu mới bất kỳ. Bắt buộc có 2 bước xét duyệt (duyệt kịch bản + Master Look, rồi duyệt toàn bộ ảnh Keyframe 0 credit) trước khi tốn credit tạo video. Dùng khi người dùng muốn tạo video thời trang đồng nhất nhân vật/trang phục trên Google Flow, chọn tạo theo mẫu 1-9, hoặc muốn duyệt kịch bản và ảnh từng cảnh trước khi quay video.
 ---
 
 # Tạo video thời trang đồng nhất trên Google Flow
 
 Skill này tạo chuỗi clip thời trang dọc `9:16` trên Google Flow giữ chặt **khuôn mặt người mẫu + phom dáng/chi tiết trang phục + ánh sáng** qua nhiều góc máy, bằng quy trình **Khóa 3 Tầng** và **2 Cổng Xét Duyệt bắt buộc** (không bao giờ tự ý tiêu credit tạo video khi người dùng chưa duyệt kịch bản và ảnh).
 
-> **Quy tắc bắt buộc khi dùng `flow` MCP:**
+> **Quy tắc bắt buộc khi dùng `flow` MCP & tạo hình:**
+> - **Diễn giải ý tưởng bằng tiếng Việt trước khi tạo hình (BẮT BUỘC):** Trước MỌI lần gọi tool tạo mới hoặc sửa/tạo lại ảnh (Master Look, bộ Keyframe hay sửa 1 cảnh lỗi), phải trình bày rõ bằng **tiếng Việt** để người dùng duyệt trước: (1) dùng những ảnh tham chiếu nào, (2) cỡ cảnh/góc máy/tư thế/tay cầm phụ kiện, (3) các chi tiết trang phục sẽ khóa chặt (màu, chất vải/hoa văn, cổ áo, số lượng & vị trí nút, độ cao khe xẻ), và (4) điểm cần sửa cụ thể nếu là tạo lại. **Chỉ dịch sang prompt tiếng Anh và bấm tạo sau khi người dùng xác nhận** (trừ khi người dùng đã nói rõ "chạy luôn không cần hỏi").
 > - Không upload lại ảnh đã có trên project Flow (kiểm tra `flow_assets`, tái sử dụng qua `asset:<tên>` hoặc cache SHA-256).
-> - Mặc định `download: false` (giữ kết quả trên Flow); chỉ tải về máy khi người dùng yêu cầu hoặc khi cần ghép clip cục bộ.
+> - Mặc định `download: false` (giữ kết quả trên Flow); chỉ tải về máy khi người dùng yêu cầu hoặc khi cần xoá watermark / ghép clip cục bộ.
 > - Luôn báo rõ tổng chi phí credit dự kiến trước khi chạy video (`Nano Banana` ảnh = **0 credits**; `Omni 1.2 Flash` video 720p = **3 credits/giây**, 360p = **1 credit/giây**).
 
 ---
@@ -18,7 +19,7 @@ Skill này tạo chuỗi clip thời trang dọc `9:16` trên Google Flow giữ 
 
 Cần có trước khi bắt đầu:
 1. **Chọn phong cách video mẫu:**
-   - Chọn **1 trong 7 mẫu có sẵn** trong `output/video/video-gu/` (xem chi tiết tại `references/mau-video-presets.md`):
+   - Chọn **1 trong 9 mẫu có sẵn** trong `output/video/video-gu/` (xem chi tiết tại `references/mau-video-presets.md`):
      - **Mẫu 1 (`1.mp4`) — Street Luxury Editorial:** Dạo phố vỉa hè sang trọng, ánh sáng dịu, bokeh hậu cảnh, bước đi chậm nhìn xa rồi quay sang cười nhẹ, vuốt tóc, ôm túi.
      - **Mẫu 2 (`2.mp4`) — Café Lifestyle Storytelling:** Bước qua cửa kính, ngồi ghế gỗ ngoài trời cười tươi, đứng quầy xem menu, đi cầu thang gỗ vịn lan can, đứng trước thang máy.
      - **Mẫu 3 (`3.mp4`) — Indoor POV Get-Ready / Try-on:** Trong phòng tông be ấm, máy tĩnh + zoom cận/toàn thân, đeo khuyên tai, chỉnh cạp váy, xoay lưng khoe dáng, nhấc chân khoe giày.
@@ -26,6 +27,8 @@ Cần có trước khi bắt đầu:
      - **Mẫu 5 (`5.mp4`) — Outdoor Café Facade Lookbook:** Trước mặt tiền tiệm bánh/café cửa gỗ kính, đổi liên tục cận mặt → trung cảnh → toàn thân → góc nghiêng 90°, nháy mắt, tựa tay khung cửa.
      - **Mẫu 6 (`6.mp4`) — Street Chic / Urban Motion:** Đường phố có xe cộ mờ phía sau, bước đi dọc vỉa hè, tựa cột đèn, cận chi tiết eo/thắt lưng/túi, đeo kính râm thần thái.
      - **Mẫu 7 (`7.mp4`) — Indochine / Nhà Cổ Á Đông:** Tường vàng ngói cổ & lá xanh, ghế gỗ nắng xiên tôn chất vải lụa/gấm, cửa gỗ nhà cổ nền gạch bông; cử chỉ chậm rãi, đoan trang, quý phái (rất hợp áo bà ba, áo dài cách tân).
+     - **Mẫu 8 (`8.mp4`) — Sweet Girl Multi-Outfit Try-on (3 bộ / 3 màu):** Phòng tối giản sáng sạch, mở đầu mặc sẵn bộ 1 + giơ móc treo 2 bộ còn lại, nhịp jump-cut gọn luân phiên Trung cảnh → Toàn thân → Cận chất liệu cho từng màu/bộ (rất hợp bán 1 mẫu nhiều màu).
+     - **Mẫu 9 (`9.mp4`) — Princess Vibe Soft Lookbook (2 bộ / 2 màu + Show phụ kiện):** Phòng tối giản tông sáng, mở đầu mặc sẵn bộ 1 + giơ móc bộ 2, có cảnh riêng giơ túi/giày (hoặc phụ kiện áo bà ba), nhịp chậm rãi, thướt tha, dịu dàng.
    - **Hoặc** người dùng gửi **1 video mẫu mới bất kỳ** → Đọc video bằng `read_file` để rút ra danh sách cảnh, góc máy và biểu cảm tương ứng.
 2. **Ảnh người mẫu** (rõ mặt, ánh sáng đều) và **Ảnh trang phục** (rõ phom, màu, họa tiết). Nếu người mẫu đã mặc sẵn trang phục trong ảnh thì dùng thẳng làm ứng viên Master Look.
 3. **Bối cảnh & phụ kiện mong muốn** (nếu không cung cấp thì lấy theo phong cách của mẫu đã chọn).
@@ -57,23 +60,54 @@ Trình bày cho người dùng:
 
 ## Bước 2: Tạo Toàn Bộ Ảnh Keyframe Các Cảnh (0 credit)
 
-Khi người dùng đã duyệt Kịch Bản và Master Look, dùng `flow_generate` (`type: "image"`, `aspect_ratio: "9:16"`, 0 credit) để dựng ảnh khung hình đầu (`First Frame`) cho **từng cảnh trong Shot List**:
+### 2.1. Trình bày ý tưởng tạo hình bằng tiếng Việt (bắt buộc duyệt trước khi chạy)
+Trước khi gọi `flow_generate` hoặc `flow_agent_images` (kể cả khi sửa/tạo lại 1 hay nhiều ảnh), lập **Phiếu Diễn Giải Ý Tưởng (tiếng Việt)** ngắn gọn cho từng cảnh gồm:
+- **Ảnh tham chiếu sẽ dùng:** ghi rõ ảnh người mẫu/bối cảnh + ảnh trang phục gốc (ưu tiên đủ **2 góc chính diện + nghiêng 3/4** nếu người dùng cung cấp).
+- **Bố cục & hành động:** cỡ cảnh (`toàn thân`, `trung cảnh`, `cận chi tiết`, `nghiêng 3/4`), tư thế, biểu cảm, **tay trái / tay phải cầm hoặc đeo phụ kiện gì**.
+- **Chi tiết trang phục khóa chặt:** màu sắc, chất liệu/hoa văn, cổ áo (ví dụ viền ngọc trai may liền sát cổ, không vòng cổ rời), số lượng & vị trí hàng nút, thân áo phẳng mượt không nếp gấp dọc, độ cao khe xẻ tà trước.
+- **Điểm cần sửa (nếu là tạo lại):** nêu rõ đang sửa lỗi gì của bản trước và giữ nguyên những gì.
+
+Chờ người dùng xác nhận (hoặc điều chỉnh) rồi mới dịch sang prompt tiếng Anh và chạy tạo ảnh.
+
+### 2.2. Tạo ảnh Keyframe (0 credit)
+Dùng `flow_generate` (`type: "image"`, `aspect_ratio: "9:16"`, 0 credit) hoặc `flow_agent_images` (khi cần dựng nhanh cả bộ 5–6 cảnh trong 1 batch bằng Nano Banana 3):
 
 - **Quy tắc khóa đồng nhất tuyệt đối cho mỗi Keyframe:**
-  - Truyền tối đa 3 `reference_images`:
+  - Truyền tối đa 3 `reference_images` (khi dùng `flow_generate`):
     1. `asset:<Master Look>` (chính diện cho cảnh mặt/toàn thân; bản nghiêng/lưng cho cảnh xoay dáng).
-    2. Ảnh bối cảnh (nếu có) hoặc ảnh phụ kiện đặc biệt (kính râm, túi cói, mũ...).
+    2. Ảnh trang phục gốc (nếu có cả góc chính diện và nghiêng 3/4 thì đính kèm đủ để AI không tự chế cấu trúc áo) hoặc ảnh bối cảnh/phụ kiện đặc biệt.
     3. Bật `reference_previous: true` từ Cảnh 2 trở đi để giữ **màu da, kiểu tóc, chất vải và tông ánh sáng khớp tuyệt đối** giữa các cảnh.
+  - **Khóa cấu trúc áo bà ba / áo gấm 2 da (bắt buộc khi ảnh có hàng nút trước & hoa văn chìm):**
+    - Khóa thân trước phẳng mượt, không nẹp gồ/nếp gấp dọc chỗ hàng nút và khe xẻ thấp gọn đúng gốc: `100% flat, smooth, closed front bodice along the button line (no raised vertical placket ridge, no vertical center fold/crease, no high front opening), 5 tiny matching fabric-covered buttons spaced evenly down past the waist, very low subtle hem slit below the bottom button`.
+    - Khóa độ nét hoa văn đồng đều toàn thân áo (chống mờ/bết vùng eo và giữa 2 đường ben dọc quanh nút 4–5): `razor-sharp, crisp, uniform floral jacquard brocade weave from collar to hem, zero blurred or smudged patches around the waist, vertical darts, or lower buttons`.
+    - Nếu cổ áo có viền ngọc trai may liền: `single row of small white pearls sewn directly onto the round collar rim, bare neck skin above with NO separate necklace`.
   - Mô tả prompt ảnh tiếng Anh rõ: cỡ cảnh (`medium close-up`, `full-body shot`, `90-degree side profile`, `detail close-up`), tư thế mở đầu tự nhiên, ánh sáng tự nhiên mềm (`soft natural daylight` / `warm indoor light`), hậu cảnh xóa phông nhẹ (`85mm lens shallow depth of field`).
+
+### 2.3. Tự kiểm tra & Xoá watermark ảnh (khi người dùng yêu cầu tải về)
+Trước khi giao ảnh đã tải về cho người dùng:
+1. **Kiểm tra độ phân giải đồng đều:** chạy `file` trên thư mục ảnh để chắc chắn mọi cảnh đều cùng chuẩn 2K (ví dụ `1530×2720`), không bị lẫn cảnh thấp phân giải (768px).
+2. **Tự mở xem từng ảnh bằng `read_file` và soi 3 vùng hay lỗi nhất:**
+   - Hàng nút & độ cao khe xẻ tà trước (không bị rãnh/nếp gấp dọc cao).
+   - Độ nét hoa văn vùng eo – quanh nút 4–5 (không bị mờ/bết so với ngực và gấu áo).
+   - Viền cổ, bàn tay và vị trí phụ kiện (không đổi tay cầm túi/giày).
+3. **Xoá dấu sao Gemini sạch 100% bằng đảo alpha theo từng ảnh** (KHÔNG dùng blur/delogo tạo vệt mờ hình chữ nhật):
+   ```bash
+   /Users/ggj/.venvs/video-gu/bin/python3 \
+     .claude/skills/flow-video-thoi-trang-dong-nhat/scripts/dewatermark_images.py \
+     <thư_mục_lưu_ảnh_sạch> <ảnh_1.png> <ảnh_2.png> ... \
+     --names C1.png,C2.png,... \
+     --check <đường_dẫn_watermark_check.png>
+   ```
+   Luôn mở xem `watermark_check.png` bằng `read_file` để xác nhận sạch 100% (kể cả khi dấu sao đè lên tay áo gấm) trước khi bàn giao.
 
 ### CỔNG XÉT DUYỆT 2 (BẮT BUỘC DỪNG)
 Báo cho người dùng toàn bộ **5–6 ảnh Keyframe** đã tạo xong (0 credit) và mời kiểm tra từng cảnh:
 - Mặt có giống nhau xuyên suốt các cảnh không?
-- Phom váy, cổ áo, cúc, họa tiết, túi xách có giữ nguyên 100% không?
+- Phom áo/váy, cổ áo, hàng nút, khe xẻ, **độ nét hoa văn vùng eo–nút 4–5**, túi xách có giữ nguyên 100% không?
 - Bố cục, góc máy, ánh sáng đã đúng gu mẫu đã chọn chưa?
 
 **Xử lý chỉnh sửa (miễn phí):**
-- Cảnh nào chưa đạt → chỉ tạo lại đúng ảnh Keyframe của cảnh đó (0 credit) cho tới khi tất cả đều đạt.
+- Cảnh nào chưa đạt → trình bày ngắn gọn bằng **tiếng Việt** điểm sẽ sửa, chờ người dùng xác nhận rồi chỉ tạo lại đúng ảnh Keyframe của cảnh đó (0 credit) cho tới khi tất cả đều đạt.
 - **Chỉ chuyển sang Bước 3 khi người dùng duyệt toàn bộ ảnh Keyframe VÀ xác nhận chi phí credit video.**
 
 ---
@@ -107,7 +141,10 @@ Chạy `flow_generate` (`type: "video"`, `model: "Omni 1.2 Flash"`, `aspect_rati
   - Túi xách/phụ kiện cầm tay bắt buộc khóa cố định 1 bên tay: `keeping the handbag strictly hooked on her left/right forearm in every single frame, never switching hands`, hạn chế đánh tay mạnh khi bước đi.
 - **Xử lý lỗi `prominent people` (0 credit bị trừ):** Nếu ảnh trung cận nhìn thẳng mặt bị Flow chặn dù đã rút gọn prompt chữ, tạo lại Keyframe **lùi ra trung cảnh (từ đùi lên) và quay mặt nghiêng nhẹ 3/4 nhìn lệch khỏi ống kính**.
 - **Đặt tên rõ trước khi quay:** Nhắc người dùng đặt tên theo số cảnh (`C1-...`, `C4-...`) sau khi duyệt Master Look rồi chạy `flow_assets` để khóa đúng ảnh không bị trùng tên.
-- **Xoá watermark trên bản 1080p upscaled:** Clip tạo từ Keyframe Nano Banana thường có **dấu sao kép** ở góc dưới phải (`1080x1920`: vùng `x=835..995, y=1675..1850`). Luôn xem `kiem-watermark.png`; nếu còn vệt sao kép thì chạy `ffmpeg delogo` mở rộng hoặc che gọn bằng thẻ logo shop ở bước dựng.
+- **Xoá watermark trên bản 1080p upscaled (video) & ảnh tĩnh 2K:**
+  - **Ảnh tĩnh 2K từ Flow:** Luôn dùng `scripts/dewatermark_images.py` (đảo phép trộn alpha theo hệ số `k` riêng từng ảnh) để giữ nguyên vân nền & hoa văn tay áo, không dùng blur/delogo gây vệt mờ chữ nhật.
+  - **Video 1080p upscaled:** Clip tạo từ Keyframe Nano Banana thường có **dấu sao kép** ở góc dưới phải (`1080x1920`: vùng `x=835..995, y=1675..1850`). Luôn xem `kiem-watermark.png`; nếu còn vệt sao kép thì chạy `ffmpeg delogo` mở rộng hoặc che gọn bằng thẻ logo shop ở bước dựng.
+- **Xử lý lỗi `flow-mcp` cũ giữ cổng `8787` sau khi cập nhật:** Nếu đã cập nhật `flow-mcp` (bản mới hỗ trợ giao diện tháng 12, docked agent panel, Nano Banana 3) mà vẫn gặp lỗi selector cũ (`getByRole('radio', { name: '9:16' })`), kiểm tra `lsof -nP -iTCP:8787 -sTCP:LISTEN` để tắt tiến trình `flow-mcp` cũ đang chiếm cổng `8787` rồi reload MCP server.
 
 ---
 
