@@ -59,8 +59,8 @@ Skill này giúp lập lịch đăng bài bán hàng thời trang (ảnh/video k
 
 Với mỗi bài trong lô:
 1. **Kiểm tra file media tồn tại** trên máy (`media_path` dùng đường dẫn tương đối gọn từ gốc workspace hoặc đường dẫn tuyệt đối rõ ràng).
-   - Pinterest: ưu tiên ảnh dọc `2:3` / `3:4` hoặc video dọc `9:16`.
-   - Facebook: dùng ảnh/video rõ nét, không dính watermark lạ.
+   - **Pinterest:** ưu tiên 1 ảnh dọc `2:3` / `3:4` hoặc 1 video dọc `9:16`.
+   - **Facebook (QUY TẮC BẮT BUỘC CHO BÀI HÌNH):** Khi đăng bài **hình ảnh** trên Facebook, **chọn nhiều ảnh (các dáng/góc chụp khác nhau) của CÙNG MỘT MÀU ÁO** trong `output/<ma_sp>/` để đăng thành 1 bộ ảnh đồng nhất (không trộn lẫn nhiều màu khác nhau trong cùng 1 bài ảnh, và không đăng lẻ 1 tấm nếu màu đó có nhiều ảnh). Khi upload qua `chrome-devtools/upload_file`, truyền toàn bộ mảng `filePaths` các ảnh cùng màu đó cùng lúc.
 2. **Tra cứu đúng `shopee_url`** từ `social/shopee-links.csv` theo `ma_sp` + `loai_link`.
 3. **Viết nội dung chuẩn từng nền tảng:**
    - **Pinterest:**
@@ -119,7 +119,7 @@ Trước khi mở trình duyệt để lên lịch, **bắt buộc** trình bày
 1. Truy cập `https://business.facebook.com/latest/composer?asset_id=1247879875083697` (Fanpage **Thảo Ngọc Fashion**).
 2. Kiểm tra đã đăng nhập và chỉ chọn đúng Fanpage **Thảo Ngọc Fashion** (không tích nhầm Instagram). Nếu yêu cầu đăng nhập/2FA/CAPTCHA → dừng và báo người dùng.
 3. Với mỗi bài `facebook` có `trang_thai = da_duyet`:
-   - Upload ảnh/video từ `media_path` bằng `chrome-devtools/upload_file`.
+   - Upload ảnh/video từ `media_path` bằng `chrome-devtools/upload_file` *(nếu là bài ảnh gồm nhiều tấm cùng màu áo, truyền toàn bộ mảng `filePaths` của bộ ảnh đó trong 1 lần gọi `upload_file`)*.
    - **Điền nội dung `caption` (kèm `topics_hashtags` cuối bài, KHÔNG đặt link Shopee trong caption):** BẮT BUỘC `click` vào ô văn bản rồi dùng **`type_text`** (tuyệt đối không dùng `fill` vì trình soạn thảo Lexical của Meta Business Suite có thể không lưu text), và **kiểm tra khung *Xem trước trên Bảng feed Facebook*** đã hiện đủ caption + hashtag trước khi bấm Đăng/Lên lịch.
    - **Xử lý bật nhãn AI + đăng & tự động thả bình luận gắn link Shopee:**
      - **Bật nhãn AI:** Nếu Meta Business Suite composer có công tắc **`Thêm nhãn AI`** (trong *Tính năng khác* / *Chi tiết bài viết*), bật ngay trước khi đăng/lên lịch. Nếu composer không có công tắc này, **bắt buộc bật `Thêm nhãn AI`** qua *Chỉnh sửa bài viết → bật `Thêm nhãn AI` → Lưu* trên `https://www.facebook.com/thaongocthoitrang` ngay khi bài lên sóng (cùng lúc thả bình luận link Shopee).
