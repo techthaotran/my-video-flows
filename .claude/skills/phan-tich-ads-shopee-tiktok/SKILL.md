@@ -1,6 +1,6 @@
 ---
 name: phan-tich-ads-shopee-tiktok
-description: Phân tích quảng cáo và số liệu bán hàng Shopee (Dịch vụ Hiển thị, GMV Max, ROAS) và TikTok Shop (GMV Max, ROI, video, LIVE) cho shop thời trang - đọc file xuất (.xlsx/.csv), tính lãi thật sau giá vốn + phí sàn + ads, ROAS/ROI hoà vốn, chỉ ra chiến dịch lỗ cần tắt, kiểm tra cài đặt chiến dịch qua ảnh chụp, đề xuất ROAS mục tiêu và ngân sách, cập nhật file theo dõi. Dùng skill này mỗi khi người dùng gửi báo cáo shop/quảng cáo Shopee hoặc TikTok, hỏi chiến dịch nào nên tắt hay giữ, nên đặt ROAS/ROI bao nhiêu, vì sao ads không ra đơn, muốn tăng tỉ lệ ra đơn hoặc doanh thu, hoặc gửi ảnh màn hình trang tạo/quản lý chiến dịch - kể cả khi họ không nói chữ "phân tích".
+description: Phân tích quảng cáo và số liệu bán hàng Shopee (Dịch vụ Hiển thị, GMV Max, ROAS) và TikTok Shop (GMV Max, ROI, video, LIVE) cho shop thời trang - đọc file xuất (.xlsx/.csv), tính lãi thật sau giá vốn + phí sàn + ads, ROAS/ROI hoà vốn, chỉ ra chiến dịch lỗ cần tắt, kiểm tra cài đặt chiến dịch qua ảnh chụp hoặc kiểm tra trực tiếp trên trình duyệt mỗi 1 giờ để chẩn đoán GMV Max theo CPC và lượt xem cùng khung giờ, đề xuất ROAS mục tiêu và ngân sách, cập nhật file theo dõi. Dùng skill này mỗi khi người dùng gửi báo cáo shop/quảng cáo Shopee hoặc TikTok, hỏi chiến dịch nào nên tắt hay giữ, nên đặt ROAS/ROI bao nhiêu, vì sao ads không ra đơn, muốn kiểm tra tình trạng ads theo giờ qua /browser, muốn tăng tỉ lệ ra đơn hoặc doanh thu, hoặc gửi ảnh màn hình trang tạo/quản lý chiến dịch - kể cả khi họ không nói chữ "phân tích".
 ---
 
 # Phân tích ads Shopee và TikTok Shop
@@ -11,6 +11,7 @@ Người dùng thường không rành thuật ngữ, gửi file xuất từ Sell
 Đọc thêm khi cần:
 - `references/shopee.md` - cấu trúc file xuất Shopee, tên chiến dịch trên báo cáo khác tên trên giao diện, các loại chiến dịch và bẫy đã gặp.
 - `references/tiktok.md` - chỉ số và loại chiến dịch TikTok Shop, khác biệt so với Shopee.
+- `references/chan-doan-gmv-max-theo-gio.md` - quy trình kiểm tra trực tiếp Shopee GMV Max qua trình duyệt mỗi 1 giờ (chẩn đoán theo CPC & lượt xem cùng khung giờ, nguyên tắc chỉ chỉnh 1 biến và ghi nhật ký theo giờ).
 
 ## Quy trình
 
@@ -33,7 +34,7 @@ Trước khi phân tích, ghi rõ cho người dùng:
 ### Bước 2: Lấy kinh tế đơn vị trước khi nói chuyện ROAS
 
 ROAS cao hay thấp chỉ có nghĩa khi biết lãi trên mỗi đơn.
-Hỏi người dùng nếu chưa có: **giá vốn từng sản phẩm**, **phí sàn thực tế** (xem mục "Doanh thu" của một đơn mẫu), chi phí đóng gói, phí ship shop chịu.
+Hỏi người dùng nếu chưa có: **giá vốn từng sản phẩm**, **giá bán thực tế sau giảm giá** (kiểm tra Chương Trình Của Shop / Mua Kèm Deal Sốc - không dùng giá niêm yết trên kho/ShipXanh để tính hòa vốn), **phí sàn thực tế** (kèm mốc tăng phí nếu có; thực tế nhiều shop chịu `25% - 27%`), chi phí đóng gói, phí ship shop chịu và **VAT nạp tiền ads** (Shopee thu VAT `8%` khi nạp ví quảng cáo).
 Nếu chưa có phí, tạm dùng 15% giá bán cho Shopee và nói rõ đó là giả định.
 
 Tính bằng script:
@@ -43,10 +44,12 @@ python3 .claude/skills/phan-tich-ads-shopee-tiktok/scripts/tinh_hoa_von.py --gia
 python3 .claude/skills/phan-tich-ads-shopee-tiktok/scripts/tinh_hoa_von.py --doanh-so 1584000 --gia-von-tong 960000 --phi 15 --ads 392015
 ```
 
-- Lãi sau phí = giá bán - giá vốn - phí sàn - đóng gói.
-- **ROAS hoà vốn = giá bán / lãi sau phí.** TikTok gọi chỉ số này là ROI, cách tính như nhau.
-- ROAS mục tiêu nên bằng hoà vốn cộng khoảng 1-1,5 để còn lãi.
-- Lợi nhuận thật = doanh số - giá vốn - phí sàn - chi phí ads. Đây là con số người dùng quan tâm nhất; ROAS chung "trông ổn" (ví dụ 3,3) vẫn có thể là lỗ.
+- Lãi sau phí (trước ads) = giá bán thực tế sau giảm - giá vốn - phí sàn - đóng gói.
+- **Chi phí ads thực tế (tiền túi) trên Shopee** = `chi_phi_ads_bao_cao × 1,08` (do VAT 8% lúc nạp tiền).
+- **ROAS hoà vốn (nhìn trực tiếp trên báo cáo Shopee Ads) = `(giá bán thực tế × 1,08) / lãi sau phí`.** TikTok gọi chỉ số này là ROI, cách tính tương đương (nhân VAT nếu nạp có VAT).
+- ROAS mục tiêu nên cao hơn hoà vốn đủ để giữ biên lãi ròng mục tiêu (ví dụ >= 10% doanh thu).
+- Lợi nhuận thật = doanh số - giá vốn - phí sàn - đóng gói - chi phí ads thực tế (gồm VAT). Đây là con số người dùng quan tâm nhất; ROAS chung "trông ổn" vẫn có thể là lỗ.
+- Khi phí sàn cao (`25% - 27%`): **không đề xuất voucher shop giảm sâu cho đơn 1 sản phẩm** nếu chưa kiểm tra lãi ròng; nếu cần tăng giá để bù phí sàn tăng, ưu tiên **hạ % giảm giá của Chương Trình Của Shop** thay vì sửa trực tiếp giá gốc để tránh tụt traffic.
 
 ### Bước 3: Phân tích theo phễu
 
@@ -98,10 +101,30 @@ Cấu trúc gợi ý cho một báo cáo đầy đủ:
 Câu hỏi ngắn (kiểu "cái nào cần tắt?", "cài vậy đúng chưa?") thì trả lời thẳng vào câu hỏi, không cần đủ 8 mục.
 Khi số liệu mới mâu thuẫn với nhận định trước, nói rõ "sửa lại nhận định" và lý do, đừng lặng lẽ đổi.
 
-### Bước 7: Cập nhật file theo dõi (nếu có)
+### Bước 7: Kiểm tra trực tiếp theo giờ qua trình duyệt (Shopee GMV Max)
 
-Nếu repo có thư mục `shopee-ads/` (hoặc người dùng muốn tạo), cập nhật:
-- `theo-doi-chien-dich.md`: số liệu nền, bảng hoà vốn, trạng thái chiến dịch, quy tắc, việc cần làm.
+Khi người dùng muốn kiểm tra tình trạng ads trực tiếp bằng trình duyệt (`/browser`) hoặc theo dõi định kỳ mỗi 1 giờ để đề xuất chỉnh GMV Max, đọc kỹ `references/chan-doan-gmv-max-theo-gio.md` và làm đúng 4 bước:
+
+1. **Đọc trạng thái 1 giờ vừa qua qua `browser` subagent:** chỉ tập trung trước hết vào **CPC (giá mỗi lượt bấm)** và **Lượt xem (hiển thị)**, so với **cùng khung giờ** của các ngày thường bán tốt trong 30 ngày gần nhất (không lấy ngày sale lớn). Chốt rõ câu trạng thái: CPC đang cao/thấp, lượt xem đang nhiều/ít.
+2. **Kiểm tra cài đặt trước:** nếu ngân sách hoặc ROAS mục tiêu khác lúc bán tốt, đề xuất đưa về mức cũ trước, không chỉnh thêm biến khác.
+3. **Bắt đúng bệnh theo 2 đòn bẩy GMV Max** (ROAS mục tiêu = bộ lọc tệp khách; Ngân sách = sức tranh giành hiển thị):
+   - **CPC rẻ + Lượt xem ít** -> thiếu sức tranh giành tệp khách tốt -> đề xuất **tăng ngân sách**, giữ nguyên ROAS mục tiêu.
+   - **CPC đắt + Lượt xem ít** -> tệp khách tốt hôm nay đang ít -> đề xuất **hạ ROAS mục tiêu** (không thấp hơn ROAS hoà vốn / sàn an toàn của shop), giữ nguyên ngân sách.
+4. **Chỉ chỉnh 1 biến & đo lại sau 1 giờ:** không bao giờ chỉnh cả ngân sách lẫn ROAS cùng lúc; **chỉ đề xuất, không tự bấm sửa trên Shopee** nếu người dùng chưa duyệt; sau 1 giờ kiểm tra lại để xác nhận giả thuyết và ghi nhật ký vào `shopee-ads/nhat-ky-theo-gio.csv`.
+
+Khi người dùng bật chế độ kiểm tra mỗi 1 giờ, dùng lịch định kỳ (`schedule` / `/schedule` mỗi 1 giờ) gọi `browser` subagent, cập nhật `shopee-ads/nhat-ky-theo-gio.csv` và trả về bảng tình trạng + đề xuất hành động ngắn gọn.
+
+### Bước 8: Cập nhật file theo dõi (nếu có)
+
+Nếu repo có thư mục `shopee-ads/` (hoặc người dùng muốn tạo), ưu tiên dùng **Markdown (`.md`)** cho các file người dùng hay mở đọc trực tiếp và giữ **CSV (`.csv`)** cho bảng số liệu ghi tự động định kỳ:
+- `README.md`: trang tổng quan cấu trúc thư mục & danh sách chiến dịch đang chạy.
+- `theo-doi-chien-dich.md`: cấu trúc chiến dịch chuẩn, số liệu nền, tóm tắt hoà vốn, quy tắc, việc cần làm.
+- `bang-gia-von-hoa-von.md`: bảng giá vốn, giá sau khuyến mãi thực tế, phí sàn (kèm mốc tăng phí), ROAS hoà vốn (đã tính VAT 8%), lãi ròng và cảnh báo tồn kho size/màu.
+- `lich-su-nap-tien.md`: ngày giờ nạp tiền quảng cáo, VAT 8%, tổng thực chi và số dư ví.
 - `nhat-ky-theo-ngay.csv`: mỗi ngày một dòng (nhấp, truy cập, đơn, doanh số, chi phí ads, ROAS, lợi nhuận ước tính, ghi chú).
+- `nhat-ky-theo-gio.csv`: mỗi phiên kiểm tra 1 giờ một dòng cho từng chiến dịch (giờ kiểm tra, CPC, lượt xem, cài đặt, trạng thái so mốc, đề xuất/đã chỉnh, kết quả sau 1 giờ).
+- `bao-cao-chi-tiet/YYYY-MM-DD-chi-tiet-chien-dich.md`: ảnh chụp chi tiết từng SKU (Hôm nay + 7 ngày qua).
+- `lich-su-chinh-sua/nhat-ky-thay-doi.md`: nhật ký mỗi lần đổi ROAS, ngân sách, thêm/gỡ SP, bật/tắt chiến dịch kèm mốc đánh giá.
+- `file-xuat/`: lưu bản gốc các file `.xlsx` / `.csv` xuất từ Shopee, TikTok, ShipXanh.
 
-Chỉ ghi số có trong file người dùng gửi; ô chưa có dữ liệu để trống thay vì ước đoán.
+Chỉ ghi số có trong file người dùng gửi hoặc đọc trực tiếp từ trình duyệt; ô chưa có dữ liệu để trống thay vì ước đoán.

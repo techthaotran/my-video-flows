@@ -29,12 +29,13 @@ Gọi `PY=~/.venvs/video-gu/bin/python` và `S=.claude/skills/video-thoi-trang-g
 1. **Xem clip.** Tách bảng khung hình (`ffmpeg -vf "fps=2,scale=180:320,tile=8x4"`) và xem bằng Read trước khi chọn cảnh.
 2. **Xoá watermark** nếu clip có dấu mờ đứng yên (dấu sao Gemini ở góc dưới phải):
    `$PY $S/dewatermark.py <thư_mục_sạch> clip1.mp4 clip2.mp4`, rồi xem `kiem-watermark.png`.
+   Nếu clip Flow upscaled `1080×1920` vẫn còn lõi sao ở giữa sau `dewatermark.py`, dùng `ffmpeg -vf "delogo=x=852:y=1698:w=96:h=96"` (hoặc `x=568:y=1132:w=64:h=64` với clip `720×1280`), giữ nguyên color tags gốc.
    Chỉ làm với clip của chính người dùng, không xoá watermark của người khác.
    Dấu ẩn SynthID vẫn còn, nhắc người dùng gắn nhãn AI nếu nền tảng yêu cầu.
 3. **Dò nhịp:** `$PY $S/beats.py <nhạc> <assets_dir>/beats.json`.
    Chọn `drop_time` trong các gợi ý, là chỗ nhạc bung.
 4. **Viết config** bằng cách chép `references/config.example.json` rồi sửa. Đường dẫn tương đối tính từ thư mục chứa config.
-5. **Đóng project** trùng tên trong CapCut. Nếu người dùng đang mở hoặc đang xem toàn màn hình, không đụng vào: đổi `name` thành draft mới.
+5. **Sửa đè trên cùng 1 version draft:** Khi chỉnh sửa lại draft đã dựng (đổi clip, đổi chữ, đổi nhạc), **giữ nguyên `name` và `assets_dir` hiện tại** để ghi đè trực tiếp, **không tạo thêm version mới** (`-v2`, `-v3`) hay thư mục assets dư thừa. Nhắc người dùng đóng project đó trong CapCut trước khi chạy lại `build.py`.
 6. **Dựng:** `$PY $S/build.py config.json`.
    Script tự làm chậm, chỉnh màu, dựng khung kết, logo, chữ, nhạc và báo lỗi nếu cảnh lẹm qua điểm cắt trong clip.
 7. **Soát** `kiem-khung.jpg`, rồi mở draft trong CapCut và xem vài mốc.
@@ -68,7 +69,7 @@ Chỉ một màu áo thì 2 khung vòm dùng hai dáng khác nhau, nhãn ghi the
   - **Viền (Border) & Bóng đổ (Shadow) bắt buộc** cho toàn bộ tiêu đề + dòng phụ (trừ chữ trên khung kết): viền màu nâu rượu vang `#573131` (`width: 0.055`, `alpha: 1.0`) + bóng đổ `#14090c` (`alpha: 0.55`, `distance: 4.0`, `smoothing: 0.6`, `angle: -45`), ghi đồng bộ cả trong `content.styles[0]` lẫn thuộc tính top-level (`border_width`, `border_color`, `border_alpha`, `has_shadow`) để CapCut hiển thị rõ trên mọi nền sáng.
 - **Logo:** trắng nhỏ góc trên phải khi chạy cảnh (đáy màn hình bị caption che), đậm giữa mép trên ở khung kết.
 - **Cận thân áo:** zoom khoảng 1,9 và `y` khoảng 0,7 (dương là đẩy hình lên). Soát để không còn cằm hay môi ở mép trên.
-- **Màu:** ấm và nét hơn một chút, giữ đúng màu áo thật.
+- **Màu:** giữ đúng màu áo thật (đặt `grade: false` nếu clip đã chuẩn màu). Khi màu áo trong clip lệch so với ảnh gốc, **không kéo hue/HSV thủ công** (dễ làm lệch tông sang cam/đỏ); hãy tạo lại clip trên Flow từ ảnh gốc kèm khóa giữ nguyên sắc độ/độ sáng (`zero desaturation, zero fading, zero color shift`).
 - **Thứ tự màu mạch lạc:** Với video 2 màu, chạy hết trọn bộ **Màu 1 (kể cả 2 cảnh Hook)** rồi mới bắt đầu xuất hiện **Màu 2** — không xen Màu 2 vào giữa phần Hook.
 - **Logo che góc watermark (khi clip có vệt làm mờ góc dưới phải):** Nếu người dùng muốn che gọn vùng xóa watermark góc dưới phải (`x=835..995, y=1675..1850`), bỏ logo góc trên phải và thay `logo-corner.png` bằng thẻ logo bo góc của shop đặt đè chính xác lên góc dưới phải (`cx=915, cy=1762`).
 

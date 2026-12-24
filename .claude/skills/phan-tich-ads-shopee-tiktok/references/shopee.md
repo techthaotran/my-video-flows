@@ -50,16 +50,22 @@ Mapping này suy ra từ tên và đối chiếu chi phí, không phải tài li
 - **Hỗ trợ Kinh phí Hiệu suất**: nếu ROAS thực tế thấp hơn mục tiêu, Shopee bù chênh lệch bằng **ưu đãi quảng cáo**, không phải tiền mặt. Giảm rủi ro nhưng không bảo vệ lợi nhuận.
 - **Đẩy nhanh**: tiêu nhanh hơn, kéo ROAS xuống. Mặc định nên tắt.
 
-## 4. Giới hạn đã gặp
+## 4. Giới hạn & Bẫy đã gặp
 
 - Ngân sách ngày tối thiểu của chiến dịch nhóm: **100.000đ**. Ngân sách là trần, shop nhỏ thường không tiêu hết; nhưng nhiều chiến dịch cộng lại có thể vượt doanh số ngày.
 - "Giá trị ước tính của mã giảm giá" cạnh ô ngân sách **không phải ngân sách**, dễ bị nhầm.
 - Không có nhắm theo độ tuổi, giới tính, địa lý; chỉ có lịch theo ngày (chưa thấy lịch theo giờ). Nhắm đối tượng gián tiếp qua ảnh bìa, tiêu đề, từ khoá, voucher.
 - Đổi ROAS hoặc sản phẩm trong 7 ngày đầu làm máy học lại.
+- **Bẫy đếm số SP ở bảng tổng quan:** Cột số sản phẩm trên danh sách chiến dịch Shopee đếm cả các sản phẩm ở trạng thái **Đã xóa** trong khoảng lọc. Tuyệt đối không kết luận chiến dịch bị trùng lặp hay loãng nhóm trước khi mở trang chi tiết bên trong kiểm tra cột `Trạng thái` từng SP (`Đang chạy` vs `Đã xóa`).
+- **Bẫy 1 mã nuốt sạch ngân sách nhóm:** Trong Chiến dịch Nhóm, 1 mã chủ lực có thể chiếm > 90% chi phí làm các mã tiềm năng khác bị "bỏ đói" (chỉ tiêu vài chục đồng/ngày). Khi muốn tăng đơn mà giữ ROAS, kiểm tra phân bổ chi phí từng SP bên trong để tách mã bị bỏ đói sang nhóm mới; ngược lại **không tách** nếu các mã đang chia tiền đều và cùng có lãi (tránh phá máy học).
+- **Bảo vệ "Hỗ trợ Kinh phí Hiệu suất":** Sửa ROAS mục tiêu (`roi_two_target_changed`) hoặc thêm/xóa SP (`item_list_changed`) trên chiến dịch đang `Hợp lệ` sẽ làm chuyển sang `Ngưng xét duyệt` và kéo dài máy học. Luôn kiểm tra trạng thái này trước khi đề xuất chỉnh sửa.
+- **Kiểm tra tồn kho size/màu & Mua Kèm Deal Sốc:**
+  - Nếu có file tồn kho (ShipXanh/Shopee), kiểm tra đứt size chủ lực trước khi đẩy ads vào mã đó.
+  - Tính riêng lãi/lỗ của sản phẩm **Mua Kèm Deal Sốc** sau phí sàn + ads để tránh đặt % giảm kèm quá sâu gây bù lỗ.
 
 ## 5. Mốc tham khảo cho ngành thời trang (quy tắc kinh nghiệm, không phải số chính thức)
 
 - CTR: dưới 1,5% là yếu, 2-4% là khá.
 - Tỉ lệ chuyển đổi (đơn / truy cập): 1-3% là bình thường; trên 2% là tốt.
 - Cần khoảng 30-100 lượt truy cập mới kỳ vọng 1 đơn; ngày 0 đơn với vài lượt truy cập không nói lên gì.
-- Phí sàn tổng (cố định, thanh toán, freeship Xtra, voucher Xtra) thường quanh 12-18% giá bán; luôn xin số thật.
+- Phí sàn tổng (cố định, thanh toán, freeship Xtra, voucher Xtra, thuế/phí mới) có thể từ 12-18% đến **25-27%** giá bán tùy gói và thời điểm; luôn xin số thật và hỏi trước mốc tăng phí sắp tới (nếu có).

@@ -1,10 +1,26 @@
 # Theo dõi chiến dịch Shopee Ads - Thảo Ngọc Áo Bà Ba (`thaongoc.aobaba`)
 
-*Cập nhật lần cuối: 22/12/2026 (dựa trên báo cáo Dịch vụ Hiển thị 22/11/2026 - 22/12/2026 xuất lúc 18:31 - 18:33 và ảnh cài đặt lúc 20:02).*
+*Cập nhật lần cuối: 23/12/2026 lúc 21:47 GMT+7 (đối chiếu trực tiếp trên Shopee Seller Center sau khi tắt GMS và mở mới `CD: SET Bộ 3` + `CD: A006 + Quần`). Chi tiết từng mã xem tại `bao-cao-chi-tiet/2026-12-23-chi-tiet-chien-dich.md`.*
 
 ---
 
-## 1. Bảng ROAS mục tiêu cụ thể cho từng mã sản phẩm
+## 0. Cấu trúc 5 chiến dịch đang chạy thực tế (từ 21:45 ngày 23/12/2026 - 0/11 trùng lặp)
+
+| Tên chiến dịch | Campaign ID | Sản phẩm đang chạy bên trong | ROAS mục tiêu | Ngân sách ngày | Đẩy nhanh | Hỗ trợ Kinh phí |
+|---|---|---|---:|---:|---|---|
+| **`CD: Áo lẻ 1`** | `208072841` | `A004`, `A008`, `A009`, `A005` Áo lẻ (4 mã) | **`18.0`** | `150.000đ` | Tắt | Ngưng xét duyệt |
+| **`CD: Bộ 2`** | `208194525` | `A004 Bộ` (1 mã độc quyền - đã gỡ A008, A005) | **`16.0`** | `150.000đ` | Tắt | Ngưng xét duyệt |
+| **`CD: Bộ 1`** | `208097441` | `A009 Bộ`, `A007 Bộ` (2 mã) | **`18.0`** | `150.000đ` | Tắt | **Hợp lệ** |
+| **`CD: SET Bộ 3`** *(Mới 23/12)* | `208400323` | `A008 Bộ` (`57172480907`), `A005 Bộ` (`54621202542`) | **`18.0`** | `100.000đ` | Tắt | **Hợp lệ** |
+| **`CD: A006 + Quần`** *(Mới 23/12)* | `208415402` | `A006 Áo lẻ` (`45371423983`), `Quần ống rộng` (`54469394976`) | **`18.0`** | `100.000đ` | Tắt | **Hợp lệ** |
+
+- **Đã tắt hẳn:** `Chiến dịch Tự Động Chọn Sản phẩm (cấp độ Shop)` (`202498567` - GMS).
+- **Tổng ngân sách ngày:** `650.000đ/ngày` · **Số dư ví xác nhận lúc 22:12 (23/12):** **`342.447đ`** *(đã nạp `300.000đ` + VAT `24.000đ` = `324.000đ`, ghi tại `lich-su-nap-tien.md`)*.
+- **Lưu ý bảo vệ Hỗ trợ Kinh phí Hiệu suất:** Không sửa ROAS mục tiêu hay thêm/xóa SP trên 3 chiến dịch đang Hợp lệ (`CD: Bộ 1`, `CD: SET Bộ 3`, `CD: A006 + Quần`) trong ít nhất 3 - 5 ngày.
+
+---
+
+## 1. Bảng tham chiếu lịch sử 30 ngày (22/11 - 22/12/2026) cho từng mã sản phẩm
 
 *Quy tắc riêng của shop: ROAS mục tiêu `16.0 - 22.0` dùng làm **van khóa giá thầu CPC** (ghìm CPC ở vùng 300đ - 650đ, chặn Shopee xả tiền sốc sau khi nổ đơn). Khi chấm điểm giữ/tắt, nhìn vào **ROAS thực tế >= 6,0 - 6,5** và **CPA <= 30.000đ/đơn**.*
 
@@ -74,7 +90,9 @@
   - **Set Bộ:** Chi `744.973đ` (27,5%) -> DT `6.161.452đ` (24 đơn, AOV `256.727đ`, CPA `31.041đ`, CVR `1,76%`) -> **ROAS `8,27`**.
   - **Áo lẻ:** Chi `1.919.865đ` (70,9%) -> DT `9.435.283đ` (53 đơn, AOV `178.024đ`, CPA `36.224đ`, CVR `1,26%`) -> **ROAS `4,91`**.
   - **Quần:** Chi `44.142đ` (1,6%) -> DT `450.000đ` (2 đơn / 3 quần, AOV `225.000đ`, CPA `22.071đ`, CTR `4,55%`) -> **ROAS `10,19`**.
-- **Bảng hoà vốn:** *(Chưa có giá vốn thực tế từng mã và phí sàn thực tế - đang tạm giả định phí sàn 15%; sẽ cập nhật khi chủ shop bổ sung).*
+- **Bảng hoà vốn:** Đã cập nhật theo phí sàn thực tế **`25%`** (tăng lên **`27%`** từ `01/01/2027`), đóng gói `5k/đơn`, VAT nạp ads `8%` tại `bang-gia-von-hoa-von.md`:
+  - **Phí 25% (hiện tại):** ROAS hòa vốn thật `3,20 - 4,97`; để lãi ròng 10% cần ROAS `4,55 - 9,19` -> **giữ mục tiêu ROAS thực tế toàn shop `>= 9,0 - 10,5`**.
+  - **Phí 27% (từ 01/01/2027):** ROAS hòa vốn thật tăng lên `3,40 - 5,47`; để lãi ròng 10% cần ROAS `4,97 - 11,08` -> **phải giữ ROAS thực tế `>= 10,0 - 11,5`** (hoặc tăng nhẹ giá bán `+5k - 10k` để bù 2% phí sàn).
 
 ---
 
