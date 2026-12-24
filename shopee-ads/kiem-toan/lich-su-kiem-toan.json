@@ -1,0 +1,77 @@
+{
+  "shop_name": "Thảo Ngọc Áo Bà Ba",
+  "shop_id": "thaongoc.aobaba",
+  "snapshots": [
+    {
+      "audit_date": "2026-12-24",
+      "audit_time": "12:05",
+      "period_label": "24/11/2026 - 23/12/2026 (30 ngày)",
+      "default_cogs_pct": 48.0,
+      "pending_payout": 1463164,
+      "pending_orders": 9,
+      "settled_orders_total": 87,
+      "settled_orders_success": 80,
+      "settled_orders_returned": 7,
+      "gross_sales_all": 18581660,
+      "refunds_amount": 1511480,
+      "net_product_sales": 17070180,
+      "escrow_payout": 12421291,
+      "fees": {
+        "commission_fee": 2536227,
+        "transaction_fee": 1019273,
+        "service_fee": 240000,
+        "piship_fee": 234900,
+        "ams_fee": 153624,
+        "auto_topup_ads": 29886,
+        "voucher_shop": 151000,
+        "voucher_cofund": 30641,
+        "tax_vat": 168893,
+        "tax_pit": 84445,
+        "shipping_net": 0
+      },
+      "orders_30d": {
+        "placed_total": 95,
+        "placed_gmv": 19545723,
+        "placed_gmv_growth_pct": 71.28,
+        "cancelled_before_ship": 21,
+        "cancelled_reordered": 9,
+        "delivery_failed": 9,
+        "returned_buyer": 5,
+        "returned_change_of_mind": 4,
+        "returned_not_as_described": 1,
+        "piship_penalty_per_order": 2700,
+        "packaging_per_order": 5000
+      },
+      "ads": {
+        "wallet_balance": 321702,
+        "today_spend": 13690,
+        "vat_rate": 0.08,
+        "d30": {
+          "period": "24/11 - 24/12",
+          "spend": 3240208,
+          "gmv": 18584473,
+          "roas": 5.74,
+          "acos_pct": 17.44,
+          "orders": 91,
+          "items": 96,
+          "cpo": 35607,
+          "ctr_pct": 2.97,
+          "atc_rate_pct": 4.24
+        },
+        "d7": {
+          "period": "18/12 - 24/12",
+          "spend": 631196,
+          "gmv": 5773410,
+          "roas": 9.15,
+          "acos_pct": 10.93,
+          "orders": 27,
+          "items": 28,
+          "cpo": 23378,
+          "ctr_pct": 3.15,
+          "atc_rate_pct": 4.52
+        }
+      },
+      "notes": "Phiên kiểm toán nền đầu tiên (87/87 đơn đã giải ngân). Phát hiện tổng phí thực tế 27,23% (gồm phí cố định mới 16,5% và hoa hồng AMS ẩn 153,6k). ROAS 7 ngày sau khi tắt GMS tăng mạnh lên 9,15."
+    }
+  ]
+}
